@@ -1,0 +1,344 @@
+1.
+s=input()
+s=s.strip().lower()
+s=s.replace(" ","_")
+print(s)
+2.
+s=input()
+ch=input()
+if ch in s:
+   print("First Position:",s.find(ch)+1)
+   print("Last Position:",s.rfind(ch)+1)
+else:
+   print("Character not found")
+3.
+s = input()
+count = 0
+inside = False
+for ch in s:
+    if ch != ' ':
+        if not inside:
+            count += 1
+            inside = True
+    else:
+        inside = False
+print(count)
+4.
+s = input()
+result = ""
+for ch in s:
+    if ch not in result:
+        result += ch
+print(result)
+5.
+s = input()
+result = ""
+for ch in s:
+    if 'a' <= ch <= 'z':
+        result += chr(ord(ch) - 32)
+    elif 'A' <= ch <= 'Z':
+        result += chr(ord(ch) + 32)
+    else:
+        result += ch
+print(result)
+6.
+s = input()
+a = d = sp = space = 0
+for ch in s:
+    if ch.isalpha():
+        a += 1
+    elif ch.isdigit():
+        d += 1
+    elif ch == ' ':
+        space += 1
+    else:
+        sp += 1
+print("Alphabets:", a)
+print("Digits:", d)
+print("Special Characters:", sp)
+print("Spaces:", space)
+7.
+s = input()
+words = s.split()
+result = []
+for word in words:
+    result.append(word[0].upper())
+print(".".join(result))
+8.
+s = input()
+words = s.split()
+result = []
+for word in words:
+    result.append(word[::-1])
+print(" ".join(result))
+9.
+s = input()
+words = s.split()
+longest = words[0]
+for word in words:
+    if len(word) > len(longest):
+        longest = word
+print(longest)
+10.
+s = input()
+a = input()
+b = input()
+result = ""
+for ch in s:
+    if ch == a:
+        result += b
+    else:
+        result += ch
+print(result)
+11.
+s = input()
+found = False
+for i in range(len(s)):
+    if s[i] in s[:i]:
+        print(s[i])
+        found = True
+        break
+if not found:
+    print("No Repeating Character")
+12.
+s = input()
+found = False
+for ch in s:
+    if s.count(ch) == 1:
+        print(ch)
+        found = True
+        break
+if not found:
+    print("No Unique Character")
+13.
+s = input()
+max_count = 0
+result = ""
+for ch in s:
+    count = s.count(ch)
+    if count > max_count:
+        max_count = count
+        result = ch
+print(result)
+14.
+s1 = input()
+s2 = input()
+
+if len(s1) == len(s2) and s2 in s1 + s1:
+    print("Rotation")
+else:
+    print("Not Rotation")
+15.
+s = input()
+ch = input()
+result = ""
+for c in s:
+    if c != ch:
+        result += c
+print(result)
+16.
+s1 = input()
+s2 = input()
+if len(s1) != len(s2):
+    print("Not Isomorphic")
+else:
+    d1 = {}
+    d2 = {}
+    flag = True
+    for a, b in zip(s1, s2):
+        if a in d1 and d1[a] != b:
+            flag = False
+            break
+        if b in d2 and d2[b] != a:
+            flag = False
+            break
+     	d1[a] = b
+        d2[b] = a
+    if flag:
+        print("Isomorphic")
+    else:
+        print("Not Isomorphic")
+17.
+s = input()
+max_count = 1
+count = 1
+result = s[0]
+for i in range(1, len(s)):
+    if s[i] == s[i-1]:
+        count += 1
+    else:
+        count = 1
+    if count > max_count:
+        max_count = count
+        result = s[i]
+print("Character:", result)
+print("Count:", max_count)
+18.
+s = input()
+result = ""
+count = 1
+for i in range(1, len(s)):
+    if s[i] == s[i-1]:
+        count += 1
+    else:
+        result += s[i-1] + str(count)
+        count = 1
+result += s[-1] + str(count)
+print(result)
+19.
+s = input().lower()
+flag = True
+for ch in "abcdefghijklmnopqrstuvwxyz":
+    if ch not in s:
+        flag = False
+        break
+if flag:
+    print("Pangram")
+else:
+    print("Not Pangram")
+20.
+s = input()
+longest = ""
+for i in range(len(s)):
+    for j in range(i+1, len(s)+1):
+        sub = s[i:j]
+
+        if sub == sub[::-1]:
+            if len(sub) > len(longest):
+                longest = sub
+print(longest)
+21.
+s1 = input()
+s2 = input()
+i = 0
+for ch in s1:
+    if i < len(s2) and ch == s2[i]:
+        i += 1
+if i == len(s2):
+    print("Subsequence")
+else:
+    print("Not Subsequence")
+22.
+s = input()
+chars = ""
+for ch in s:
+    if ch not in chars:
+        chars += ch
+for i in range(len(chars)):
+    for j in range(i+1, len(chars)):
+        if s.count(chars[i]) == s.count(chars[j]):
+            print(chars[i], chars[j])
+23.
+s1 = input()
+s2 = input()
+count = 0
+for ch in "abcdefghijklmnopqrstuvwxyz":
+    count += abs(s1.count(ch) - s2.count(ch))
+print(count)
+24.
+s = input()
+chars = ""
+for ch in s:
+    if ch not in chars:
+        chars += ch
+freq = []
+for ch in chars:
+    freq.append(s.count(ch))
+unique = sorted(set(freq), reverse=True)
+if len(unique) < 2:
+    print("No Second Most Frequent Character")
+else:
+    second = unique[1]
+    for ch in chars:
+        if s.count(ch) == second:
+            print(ch)
+            break
+25.
+s = input()
+words = s.split()
+result = words[::-1]
+print(" ".join(result))
+26.
+s = input()
+stack = []
+pairs = {
+    ')': '(',
+    '}': '{',
+    ']': '['
+}
+
+for ch in s:
+    if ch in "({[":
+        stack.append(ch)
+    elif ch in ")}]":
+        if not stack or stack[-1] != pairs[ch]:
+            print("Not Balanced")
+            break
+        stack.pop()
+else:
+    if len(stack) == 0:
+        print("Balanced")
+    else:
+        print("Not Balanced")
+27.
+s = input()
+p = input()
+need = {}
+for ch in p:
+    need[ch] = need.get(ch, 0) + 1
+left = 0
+count = 0
+start = 0
+min_len = len(s) + 1
+for right in range(len(s)):
+    ch = s[right]
+    if ch in need:
+        if need[ch] > 0:
+            count += 1
+        need[ch] -= 1
+    while count == len(p):
+        if right - left + 1 < min_len:
+            min_len = right - left + 1
+            start = left
+        c = s[left]
+        if c in need:
+            need[c] += 1
+            if need[c] > 0:
+                count -= 1
+        left += 1
+if min_len == len(s) + 1:
+    print("No Window Found")
+else:
+    print(s[start:start+min_len])
+28.
+s = input()
+result = ""
+for ch in s:
+    if 'A' <= ch <= 'Z':
+        result += "_"
+        result += chr(ord(ch) + 32)
+    else:
+        result += ch
+print(result)
+29.
+n = int(input())
+words = []
+for i in range(n):
+    words.append(input())
+prefix = words[0]
+for word in words[1:]:
+    while not word.startswith(prefix):
+        prefix = prefix[:-1]
+        if prefix == "":
+            break
+print(prefix)
+30.
+s = input()
+result = ""
+i = 0
+while i < len(s):
+    ch = s[i]
+    count = int(s[i+1])
+    result += ch * count
+    i += 2
+print(result)  
